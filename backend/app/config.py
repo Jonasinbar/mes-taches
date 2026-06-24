@@ -14,3 +14,5 @@ class Config:
     CLOUDINARY_API_KEY = os.getenv("CLOUDINARY_API_KEY", "")
     CLOUDINARY_API_SECRET = os.getenv("CLOUDINARY_API_SECRET", "")
     ANTHROPIC_API_KEY = os.getenv("ANTHROPIC_API_KEY", "")
+    # Comma-separated list of allowed CORS origins (the frontend's URL(s))
+    FRONTEND_URL = os.getenv("FRONTEND_URL", "http://localhost:5173")

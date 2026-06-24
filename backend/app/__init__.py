@@ -11,7 +11,8 @@ from .routes.ai import ai_bp
 def create_app():
     app = Flask(__name__, static_folder="../../frontend/dist", static_url_path="")
     app.config.from_object(Config)
-    CORS(app, resources={r"/api/*": {"origins": "*"}})
+    origins = [o.strip() for o in Config.FRONTEND_URL.split(",") if o.strip()]
+    CORS(app, resources={r"/api/*": {"origins": origins}})
 
     app.register_blueprint(tasks_bp, url_prefix="/api/tasks")
     app.register_blueprint(settings_bp, url_prefix="/api/settings")

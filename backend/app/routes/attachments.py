@@ -60,7 +60,7 @@ def upload(task_id):
         upload_dir = os.path.abspath(upload_dir)
         os.makedirs(upload_dir, exist_ok=True)
         file.save(os.path.join(upload_dir, stored_name))
-        url = f"/api/attachments/{stored_name}"
+        url = f"{request.host_url.rstrip('/')}/api/attachments/{stored_name}"
 
     attachment = {
         "filename": stored_name,

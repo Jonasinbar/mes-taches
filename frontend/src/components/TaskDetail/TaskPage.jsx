@@ -51,7 +51,7 @@ function CustomFieldWidget({ fieldDef, value, onChange }) {
   );
 }
 
-export default function TaskPage({ task: initialTask, settings, onUpdate, onDelete, onArchive, onBack }) {
+export default function TaskPage({ task: initialTask, settings, onUpdate, onDelete, onArchive, onBack, onOpenTask }) {
   const [form, setForm] = useState(initialTask);
   const [subtasks, setSubtasks] = useState([]);
   const [newSubtask, setNewSubtask] = useState("");
@@ -323,7 +323,11 @@ export default function TaskPage({ task: initialTask, settings, onUpdate, onDele
                 </div>
                 <div className={styles.sectionBody}>
                   {subtasks.map((sub) => (
-                    <div key={sub.id} className={styles.subtaskItem}>
+                    <div
+                      key={sub.id}
+                      className={`${styles.subtaskItem} ${onOpenTask ? styles.subtaskItemClickable : ""}`}
+                      onClick={onOpenTask ? () => onOpenTask(sub) : undefined}
+                    >
                       <StatusBadge status={sub.status} />
                       <span>{sub.title}</span>
                     </div>

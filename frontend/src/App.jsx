@@ -96,6 +96,7 @@ export default function App() {
         onDelete={handleDelete}
         onArchive={handleArchive}
         onBack={handleBack}
+        onOpenTask={handleOpen}
       />
     );
   }
