@@ -1,0 +1,201 @@
+.wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px;
+  height: 100%;
+  overflow: hidden;
+}
+
+.toolbar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.filterBar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.filterBar select {
+  min-width: 130px;
+}
+
+.searchInput {
+  min-width: 200px;
+  flex: 1;
+}
+
+.archiveToggle,
+.subtaskToggle {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  color: var(--text-secondary);
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.tableWrapper {
+  overflow: auto;
+  flex: 1;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+thead {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: var(--bg-secondary);
+}
+
+th {
+  padding: 10px 12px;
+  text-align: left;
+  font-weight: 600;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--text-secondary);
+  white-space: nowrap;
+  border-bottom: 1px solid var(--border);
+  user-select: none;
+}
+
+th.sortable { cursor: pointer; }
+th.sortable:hover { color: var(--text); }
+th .sortIcon { margin-left: 4px; opacity: 0.5; font-size: 10px; }
+th.sorted .sortIcon { opacity: 1; color: var(--accent); }
+
+.taskRow td {
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--border);
+  vertical-align: middle;
+}
+
+.taskRow:hover td { background: var(--bg-hover); }
+
+.subtaskRow td { background: var(--bg-secondary); }
+.subtaskRow:hover td { background: var(--bg-hover); }
+
+.archived { opacity: 0.55; }
+
+.dragHandle {
+  color: var(--text-muted);
+  font-size: 14px;
+  width: 32px;
+  padding: 0 6px !important;
+  text-align: center;
+}
+
+.dragGrip {
+  cursor: grab;
+  display: inline-block;
+  font-size: 18px;
+}
+.dragGrip:active { cursor: grabbing; }
+
+.inlineStatusBadge { cursor: pointer; }
+.inlineStatusBadge:hover { opacity: 0.8; }
+
+.titleCell {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.titleText {
+  cursor: pointer;
+  font-weight: 500;
+}
+.titleText:hover { color: var(--accent); }
+
+.subtaskTitle {
+  cursor: pointer;
+  color: var(--text-secondary);
+  padding-left: 8px;
+}
+.subtaskTitle:hover { color: var(--accent); }
+
+.subtaskIndent { color: var(--text-muted); margin-right: 4px; }
+.subtaskTitleText { color: var(--text-secondary); }
+.subtaskTitleText:hover { color: var(--accent); }
+
+.archivedBadge {
+  font-size: 10px;
+  color: var(--text-muted);
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  padding: 1px 5px;
+}
+
+.empty { color: var(--text-muted); }
+
+.actions {
+  white-space: nowrap;
+  width: 64px;
+}
+
+.actionBtn {
+  background: none;
+  border: none;
+  padding: 3px 5px;
+  font-size: 13px;
+  color: var(--text-muted);
+  border-radius: 4px;
+}
+.actionBtn:hover { background: var(--bg-hover); color: var(--text); }
+.deleteBtn:hover { color: var(--danger); }
+
+.columnToggleWrapper { position: relative; }
+.columnDropdown {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 4px);
+  background: var(--bg-panel);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+  padding: 8px;
+  z-index: 100;
+  min-width: 160px;
+}
+.columnOption {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 8px;
+  border-radius: var(--radius);
+  cursor: pointer;
+  font-size: 13px;
+}
+.columnOption:hover { background: var(--bg-hover); }
+
+.newTaskRow td { padding: 6px 8px; background: var(--accent-light); }
+.newTaskForm { display: flex; }
+.newTaskInput { width: 100%; }
+.newTaskActions { display: flex; gap: 6px; }
+
+.emptyState {
+  text-align: center;
+  padding: 60px 20px;
+  color: var(--text-muted);
+}
+
+@media (max-width: 640px) {
+  .wrapper { padding: 8px; gap: 8px; }
+  .filterBar { gap: 6px; }
+  .searchInput { min-width: 120px; }
+  td, th { padding: 8px 6px; font-size: 12px; }
+}

@@ -1,0 +1,23 @@
+# Secrets / credentials
+.env
+.env.*
+!.env.example
+creds.txt
+
+# Python
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Backend uploads (user data, not source)
+backend/uploads/*
+
+# Node / frontend (also covered by frontend/.gitignore)
+node_modules/
+dist/
+
+# OS / editor
+.DS_Store
+.vscode/
+.idea/

@@ -1,0 +1,247 @@
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.4);
+  z-index: 200;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.panel {
+  width: min(600px, 100vw);
+  height: 100%;
+  background: var(--bg-panel);
+  box-shadow: var(--shadow-lg);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  animation: slideIn 0.2s ease;
+}
+
+@keyframes slideIn {
+  from { transform: translateX(100%); }
+  to { transform: translateX(0); }
+}
+
+.header {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 20px 20px 16px;
+  border-bottom: 1px solid var(--border);
+}
+
+.titleInput {
+  flex: 1;
+  font-size: 18px;
+  font-weight: 600;
+  border: none;
+  background: transparent;
+  padding: 0;
+  color: var(--text);
+  line-height: 1.3;
+}
+.titleInput:focus { border-bottom: 2px solid var(--accent); outline: none; }
+
+.closeBtn {
+  background: none;
+  border: none;
+  font-size: 20px;
+  color: var(--text-muted);
+  padding: 0;
+  line-height: 1;
+}
+.closeBtn:hover { color: var(--text); }
+
+.body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.fieldGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.field label {
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-secondary);
+}
+
+.field input,
+.field select {
+  width: 100%;
+}
+
+.field.fullWidth {
+  grid-column: 1 / -1;
+}
+
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.section h3 {
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-secondary);
+}
+
+.tagsInput {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 6px 8px;
+  min-height: 38px;
+}
+
+.tagsInput:focus-within { border-color: var(--accent); }
+
+.tagChip {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  background: var(--accent-light);
+  color: var(--accent);
+  border-radius: 12px;
+  padding: 2px 8px;
+  font-size: 12px;
+}
+
+.tagChip button {
+  background: none;
+  border: none;
+  padding: 0;
+  font-size: 12px;
+  color: inherit;
+  line-height: 1;
+}
+
+.tagInput {
+  border: none;
+  background: transparent;
+  flex: 1;
+  min-width: 80px;
+  font-size: 13px;
+  padding: 2px 4px;
+  color: var(--text);
+}
+
+.tagInput:focus { outline: none; }
+
+.footer {
+  padding: 12px 20px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  gap: 8px;
+  justify-content: flex-end;
+}
+
+.attachmentList {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.attachmentItem {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 10px;
+  background: var(--bg-secondary);
+  border-radius: var(--radius);
+  font-size: 13px;
+}
+
+.attachmentItem a { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.attachmentItem .deleteBtn { color: var(--text-muted); background: none; border: none; font-size: 13px; }
+.attachmentItem .deleteBtn:hover { color: var(--danger); }
+
+.uploadBtn {
+  background: var(--bg-secondary);
+  border: 1px dashed var(--border);
+  color: var(--text-secondary);
+  width: 100%;
+  padding: 10px;
+  border-radius: var(--radius);
+  text-align: center;
+  cursor: pointer;
+}
+.uploadBtn:hover { background: var(--bg-hover); border-color: var(--accent); color: var(--accent); }
+
+.subtaskList {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.subtaskItem {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 10px;
+  background: var(--bg-secondary);
+  border-radius: var(--radius);
+  font-size: 13px;
+  cursor: pointer;
+}
+.subtaskItem:hover { background: var(--bg-hover); }
+
+.addSubtaskForm {
+  display: flex;
+  gap: 6px;
+}
+.addSubtaskForm input { flex: 1; }
+
+.boolField {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 0;
+  cursor: pointer;
+  font-size: 13px;
+}
+
+.multiselectGroup {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.multiselectOption {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  background: var(--bg-secondary);
+  border-radius: var(--radius);
+  cursor: pointer;
+  font-size: 13px;
+}
+.multiselectOption:hover { background: var(--bg-hover); }
+
+@media (max-width: 640px) {
+  .panel { width: 100vw; }
+  .fieldGrid { grid-template-columns: 1fr; }
+}
