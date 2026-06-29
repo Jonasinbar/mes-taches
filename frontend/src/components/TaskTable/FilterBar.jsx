@@ -1,4 +1,50 @@
+import { useState, useRef, useEffect } from "react";
 import styles from "./TaskTable.module.css";
+
+function MultiSelectDropdown({ placeholder, options, selected, onChange }) {
+  const [open, setOpen] = useState(false);
+  const ref = useRef();
+
+  useEffect(() => {
+    const handler = (e) => { if (ref.current && !ref.current.contains(e.target)) setOpen(false); };
+    document.addEventListener("mousedown", handler);
+    return () => document.removeEventListener("mousedown", handler);
+  }, []);
+
+  const toggle = (val) =>
+    onChange(selected.includes(val) ? selected.filter((v) => v !== val) : [...selected, val]);
+
+  const label =
+    selected.length === 0 ? placeholder :
+    selected.length === 1 ? selected[0] :
+    `${selected.length} selected`;
+
+  return (
+    <div className={styles.multiSelectWrapper} ref={ref}>
+      <button
+        className={`${styles.multiSelectBtn} ${selected.length ? styles.multiSelectActive : ""}`}
+        onClick={() => setOpen((v) => !v)}
+        type="button"
+      >
+        {label} <span className={styles.multiSelectCaret}>▾</span>
+      </button>
+      {open && (
+        <div className={styles.multiSelectDropdown}>
+          {options.map((opt) => (
+            <label key={opt} className={styles.multiSelectOption}>
+              <input
+                type="checkbox"
+                checked={selected.includes(opt)}
+                onChange={() => toggle(opt)}
+              />
+              {opt}
+            </label>
+          ))}
+        </div>
+      )}
+    </div>
+  );
+}
 
 export default function FilterBar({ state, setState, settings }) {
   const customFields = settings.custom_fields || [];
@@ -6,12 +52,12 @@ export default function FilterBar({ state, setState, settings }) {
     ["select", "multiselect", "boolean"].includes(f.type)
   );
 
-  const hasActiveFilter = state.status || state.category || state.search || state.tags ||
+  const hasActiveFilter =
+    state.statuses?.length || state.categories?.length ||
+    state.search || state.tags ||
     Object.values(state.customFilters || {}).some(Boolean);
 
-  const setCustomFilter = (id, val) => {
-    setState({ customFilters: { [id]: val } });
-  };
+  const setCustomFilter = (id, val) => setState({ customFilters: { [id]: val } });
 
   return (
     <div className={styles.filterBar}>
@@ -22,15 +68,19 @@ export default function FilterBar({ state, setState, settings }) {
         onChange={(e) => setState({ search: e.target.value })}
       />
 
-      <select value={state.status} onChange={(e) => setState({ status: e.target.value })}>
-        <option value="">All statuses</option>
-        {settings.statuses.map((s) => <option key={s} value={s}>{s}</option>)}
-      </select>
+      <MultiSelectDropdown
+        placeholder="All statuses"
+        options={settings.statuses}
+        selected={state.statuses || []}
+        onChange={(vals) => setState({ statuses: vals })}
+      />
 
-      <select value={state.category} onChange={(e) => setState({ category: e.target.value })}>
-        <option value="">All categories</option>
-        {settings.categories.map((c) => <option key={c} value={c}>{c}</option>)}
-      </select>
+      <MultiSelectDropdown
+        placeholder="All categories"
+        options={settings.categories}
+        selected={state.categories || []}
+        onChange={(vals) => setState({ categories: vals })}
+      />
 
       {filterableCustom.map((f) => {
         const currentVal = (state.customFilters || {})[f.id] || "";
@@ -63,7 +113,7 @@ export default function FilterBar({ state, setState, settings }) {
       {hasActiveFilter && (
         <button
           className="btn-ghost"
-          onClick={() => setState({ status: "", category: "", search: "", tags: "", customFilters: {} })}
+          onClick={() => setState({ statuses: [], categories: [], search: "", tags: "", customFilters: {} })}
         >
           Clear filters
         </button>

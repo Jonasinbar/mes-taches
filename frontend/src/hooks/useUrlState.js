@@ -7,8 +7,8 @@ function parse(search) {
     if (key.startsWith("cf_")) customFilters[key] = val;
   }
   return {
-    status: p.get("status") || "",
-    category: p.get("category") || "",
+    statuses: p.get("status") ? p.get("status").split(",") : [],
+    categories: p.get("category") ? p.get("category").split(",") : [],
     tags: p.get("tags") || "",
     search: p.get("search") || "",
     sort_by: p.get("sort_by") || "priority_order",
@@ -22,8 +22,8 @@ function parse(search) {
 
 function serialize(state) {
   const p = new URLSearchParams();
-  if (state.status) p.set("status", state.status);
-  if (state.category) p.set("category", state.category);
+  if (state.statuses?.length) p.set("status", state.statuses.join(","));
+  if (state.categories?.length) p.set("category", state.categories.join(","));
   if (state.tags) p.set("tags", state.tags);
   if (state.search) p.set("search", state.search);
   if (state.sort_by && state.sort_by !== "priority_order") p.set("sort_by", state.sort_by);

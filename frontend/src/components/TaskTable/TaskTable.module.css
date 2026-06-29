@@ -113,6 +113,37 @@ th.sorted .sortIcon { opacity: 1; color: var(--accent); }
   display: flex;
   align-items: center;
   gap: 6px;
+  position: relative;
+}
+
+/* Note preview tooltip — desktop hover only */
+.noteTooltip {
+  visibility: hidden;
+  opacity: 0;
+  position: absolute;
+  left: 0;
+  top: calc(100% + 6px);
+  z-index: 200;
+  background: var(--bg-panel);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-lg);
+  padding: 10px 14px;
+  width: 320px;
+  font-size: 12px;
+  line-height: 1.7;
+  color: var(--text-secondary);
+  white-space: pre-wrap;
+  word-break: break-word;
+  pointer-events: none;
+  transition: opacity 0.12s;
+}
+
+@media (hover: hover) {
+  .titleCell:hover .noteTooltip {
+    visibility: visible;
+    opacity: 1;
+  }
 }
 
 .titleText {
@@ -193,9 +224,120 @@ th.sorted .sortIcon { opacity: 1; color: var(--accent); }
   color: var(--text-muted);
 }
 
+/* Multi-select dropdown */
+.multiSelectWrapper { position: relative; }
+
+.multiSelectBtn {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 5px 10px;
+  font-size: 13px;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  color: var(--text-secondary);
+  cursor: pointer;
+  white-space: nowrap;
+}
+.multiSelectBtn:hover { border-color: var(--accent); color: var(--text); }
+.multiSelectActive { border-color: var(--accent); color: var(--accent); background: var(--accent-light); }
+.multiSelectCaret { font-size: 10px; opacity: 0.7; }
+
+.multiSelectDropdown {
+  position: absolute;
+  left: 0;
+  top: calc(100% + 4px);
+  background: var(--bg-panel);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+  padding: 6px;
+  z-index: 150;
+  min-width: 160px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.multiSelectOption {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 8px;
+  border-radius: var(--radius);
+  cursor: pointer;
+  font-size: 13px;
+  color: var(--text);
+  user-select: none;
+}
+.multiSelectOption:hover { background: var(--bg-hover); }
+
+/* Mobile cards — hidden on desktop */
+.mobileCards { display: none; }
+
 @media (max-width: 640px) {
   .wrapper { padding: 8px; gap: 8px; }
   .filterBar { gap: 6px; }
-  .searchInput { min-width: 120px; }
-  td, th { padding: 8px 6px; font-size: 12px; }
+  .searchInput { min-width: 0; flex: 1; }
+  .tableWrapper { display: none; }
+
+  .mobileCards {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    overflow-y: auto;
+    flex: 1;
+  }
+
+  .mobileCard {
+    background: var(--bg-panel);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 12px 14px;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    grid-template-rows: auto auto;
+    gap: 6px 8px;
+    cursor: pointer;
+    transition: border-color 0.12s;
+  }
+  .mobileCard:hover { border-color: var(--accent); }
+  .mobileCard.archived { opacity: 0.55; }
+
+  .mobileCardTitle {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--text);
+    grid-column: 1;
+    grid-row: 1;
+    line-height: 1.4;
+  }
+
+  .mobileCardMeta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    grid-column: 1;
+    grid-row: 2;
+  }
+
+  .mobileCardCategory {
+    font-size: 11px;
+    color: var(--text-secondary);
+    background: var(--bg-secondary);
+    border-radius: 10px;
+    padding: 2px 7px;
+  }
+
+  .mobileCardActions {
+    grid-column: 2;
+    grid-row: 1 / 3;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+  }
 }

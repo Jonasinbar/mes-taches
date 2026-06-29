@@ -8,6 +8,22 @@ import { createContext } from "react";
 
 export const StatusesCtx = createContext([]);
 
+function notePreview(md) {
+  if (!md?.trim()) return null;
+  const stripped = md
+    .replace(/!\[.*?\]\(.*?\)/g, "")
+    .replace(/\[([^\]]+)\]\([^)]+\)/g, "$1")
+    .replace(/#{1,6}\s+/g, "")
+    .replace(/[*_]{1,2}([^*_\n]+)[*_]{1,2}/g, "$1")
+    .replace(/`{1,3}[^`]*`{1,3}/g, "")
+    .replace(/^>\s/gm, "")
+    .replace(/^[-*+]\s/gm, "")
+    .replace(/\n{3,}/g, "\n\n")
+    .trim();
+  if (!stripped) return null;
+  return stripped.length > 220 ? stripped.slice(0, 220) + "…" : stripped;
+}
+
 function InlineStatus({ task, onUpdate }) {
   const statuses = useContext(StatusesCtx);
   const [editing, setEditing] = useState(false);
@@ -55,6 +71,7 @@ function staticCell(t, colId) {
 }
 
 function TaskRowInner({ task, visibleCols, onOpen, onArchive, onDelete, onUpdate, isSubtask }) {
+  const preview = notePreview(task.notes_md);
   return (
     <>
       {visibleCols.map((col) => (
@@ -66,6 +83,7 @@ function TaskRowInner({ task, visibleCols, onOpen, onArchive, onDelete, onUpdate
                 {task.title}
               </span>
               {task.archived && <span className={styles.archivedBadge}>archived</span>}
+              {preview && <div className={styles.noteTooltip}>{preview}</div>}
             </span>
           ) : col.id === "status" ? (
             // stopPropagation is inside InlineStatus

@@ -15,6 +15,7 @@ import FilterBar from "./FilterBar";
 import ColumnToggle from "./ColumnToggle";
 import NewTaskRow from "./NewTaskRow";
 import TaskRow, { StatusesCtx } from "./TaskRow";
+import StatusBadge from "../StatusBadge";
 import styles from "./TaskTable.module.css";
 import { useUrlState } from "../../hooks/useUrlState";
 import { api } from "../../api/client";
@@ -50,8 +51,8 @@ export default function TaskTable({ tasks, loading, settings, onFetch, onCreate,
 
   useEffect(() => {
     const params = {};
-    if (urlState.status) params.status = urlState.status;
-    if (urlState.category) params.category = urlState.category;
+    if (urlState.statuses?.length) params.status = urlState.statuses.join(",");
+    if (urlState.categories?.length) params.category = urlState.categories.join(",");
     if (urlState.tags) params.tags = urlState.tags;
     if (urlState.search) params.search = urlState.search;
     if (urlState.sort_by) params.sort_by = urlState.sort_by;
@@ -64,7 +65,7 @@ export default function TaskTable({ tasks, loading, settings, onFetch, onCreate,
     // Invalidate subtask cache when filters change (tasks list may have changed)
     setSubtasksCache({});
   }, [
-    urlState.status, urlState.category, urlState.tags,
+    JSON.stringify(urlState.statuses), JSON.stringify(urlState.categories), urlState.tags,
     urlState.search, urlState.sort_by, urlState.sort_dir,
     urlState.archived,
     JSON.stringify(urlState.customFilters),
@@ -151,6 +152,37 @@ export default function TaskTable({ tasks, loading, settings, onFetch, onCreate,
         <button className="btn-primary" onClick={() => setShowNewRow(true)}>+ New task</button>
       </div>
 
+      {/* Mobile card list — hidden on desktop */}
+      <div className={styles.mobileCards}>
+        {loading ? (
+          <div className={styles.emptyState}>Loading…</div>
+        ) : tasks.length === 0 ? (
+          <div className={styles.emptyState}>No tasks yet. Click "+ New task" to get started.</div>
+        ) : (
+          tasks.map((task) => (
+            <div
+              key={task.id}
+              className={`${styles.mobileCard} ${task.archived ? styles.archived : ""}`}
+              onClick={() => onOpen(task)}
+            >
+              <div className={styles.mobileCardTitle}>{task.title}</div>
+              <div className={styles.mobileCardMeta}>
+                <StatusBadge status={task.status} />
+                {task.category && <span className={styles.mobileCardCategory}>{task.category}</span>}
+                {task.tags?.map((t) => <span key={t} className="tag">{t}</span>)}
+              </div>
+              <div className={styles.mobileCardActions} onClick={(e) => e.stopPropagation()}>
+                <button className={styles.actionBtn} onClick={() => onArchive(task.id)}>
+                  {task.archived ? "↩" : "📦"}
+                </button>
+                <button className={`${styles.actionBtn} ${styles.deleteBtn}`} onClick={() => onDelete(task.id)}>✕</button>
+              </div>
+            </div>
+          ))
+        )}
+      </div>
+
+      {/* Desktop table — hidden on mobile */}
       <div className={styles.tableWrapper}>
         <table>
           <thead>
