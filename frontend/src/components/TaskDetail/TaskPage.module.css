@@ -36,7 +36,12 @@
 .scrollArea {
   flex: 1;
   overflow-y: auto;
+  /* align-items: flex-start lets the container grow to natural height
+     instead of being capped at the viewport height by flex stretch,
+     which was causing secondarySections to collapse to 2px and be
+     clipped by overflow: hidden — making Attachments/Subtasks invisible */
   display: flex;
+  align-items: flex-start;
   justify-content: center;
   padding: 40px 24px 80px;
 }
@@ -128,7 +133,6 @@
   display: flex;
   flex-direction: column;
   gap: 8px;
-  flex: 1;
 }
 
 .notesHeader {
